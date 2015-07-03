@@ -12,8 +12,10 @@ The architecture of our approach, which exploits design space exploration for mo
 ![Overview of the architecture](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/input-output_arch.png)
 
 In order to define three-way model merge as a DSE problem 
-1) the initial model comprises of the original model and the difference models between local and original models ∆L as well as the remote and original models ∆R;
-2) the main goal is that there are no executable changes left in ∆L and ∆R along a specific exploration path, which can be further refined by domain-specific constraints;
-3) the operations are defined in accordance with create, delete, set, add, remove objects or vaules (and potentially domain-specific operators);
+1. the initial model comprises of the original model and the difference models between local and original models ∆L as well as the remote and original models ∆R;
+
+2. the main goal is that there are no executable changes left in ∆L and ∆R along a specific exploration path, which can be further refined by domain-specific constraints;
+
+3. the operations are defined in accordance with create, delete, set, add, remove objects or values (and potentially domain-specific operators);
 
 The output of the merge process derived by DSE is a set of solutions where each solution consists of (i) the merged model Original' derived by applying a (non-extensible and non-conflicting) subset of (local and remote) changes on the original model; (ii) the set of non-executed changes ∆L',∆R'; and (iii) the collection of the deleted objects stored in Cemetery. Each solution is derived along an exploration trajectory from the initial state to solution state.

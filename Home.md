@@ -12,6 +12,7 @@ The architecture of our approach, which exploits design space exploration for mo
 ![Overview of the architecture](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/input-output_arch.png)
 
 In order to define three-way model merge as a DSE problem 
+
 1. the initial model comprises of the original model and the difference models between local and original models ∆L as well as the remote and original models ∆R;
 
 2. the main goal is that there are no executable changes left in ∆L and ∆R along a specific exploration path, which can be further refined by domain-specific constraints;

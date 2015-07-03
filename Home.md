@@ -9,7 +9,7 @@ the initial model used as the start of the exploration, (2) goals and constraint
 ## Overview of the approach
 The architecture of our approach, which exploits design space exploration for model merge, is depicted below.
 
-![Overview of the architecture](./figures/input-output_arch.png)
+![Overview of the architecture](figures/input-output_arch.png)
 
 In order to define three-way model merge as a DSE problem 
 1) the initial model comprises of the original model and the difference models between local and original models ∆L as well as the remote and original models ∆R;

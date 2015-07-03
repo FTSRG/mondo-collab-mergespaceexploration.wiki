@@ -7,7 +7,9 @@ Rule-based design space exploration (DSE) aims at finding optimal solutions from
 the initial model used as the start of the exploration, (2) goals and constraints which need to be satisfied by solutions (3) the set of exploration rules and (4) further guidance for the exploration process.
 
 ## Overview of the approach
-The architecture of our approach, which exploits design space exploration for model merge, is depicted in the overview figure.
+The architecture of our approach, which exploits design space exploration for model merge, is depicted below.
+
+![Overview of the architecture](figures/input-output_arch.png)
 
 In order to define three-way model merge as a DSE problem 
 1) the initial model comprises of the original model and the difference models between local and original models ∆L as well as the remote and original models ∆R;

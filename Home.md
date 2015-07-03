@@ -20,3 +20,26 @@ In order to define three-way model merge as a DSE problem
 3. the operations are defined in accordance with create, delete, set, add, remove objects or values (and potentially domain-specific operators);
 
 The output of the merge process derived by DSE is a set of solutions where each solution consists of (i) the merged model Original' derived by applying a (non-extensible and non-conflicting) subset of (local and remote) changes on the original model; (ii) the set of non-executed changes ∆L',∆R'; and (iii) the collection of the deleted objects stored in Cemetery. Each solution is derived along an exploration trajectory from the initial state to solution state.
+
+## Structure of the repository
+
+#### Core plug-in (org.eclipse.viatra.dse.merge)
+
+This package is responsible for the main functionality. It defines an extension point: org.eclipse.viatra.dse.merge.configuration. Users should connect to the DSE Merge via this point. It requires two property: 
+
+1. URI of the metamodel (EMF) that will be used in the merge process;
+2. An implementation of DSEMergeConfiguration interface. It contains the description of the defined operations and constraints.
+
+Note: to eliminate the compile errors, (1) open model/merge.genmodel, (2) than generate the model code from it, (3) open model/scope.genmodel, (4) generate the model code from it
+
+#### EMF Compare translator (org.eclipse.viatra.dse.merge.emf.compare)
+
+DSE Merge uses its own comparison model that defines the differences between the merging models. This component is responsible for translating the output of EMF Compare to a comparison model that DSE Merge can use. In the future, we plan to implement several translators for other comparison technologies.
+
+#### Edit plug-in (org.eclipse.viatra.dse.merge.edit)
+
+This package is basically used by the graphical user interface of the merge. It contains some customized adapter factory for the comparison model of DSE Merge.
+
+#### UI plug-in (org.eclipse.viatra.dse.merge.ui)
+
+This plug-in integrates the DSE Merge to the Team Support API of Eclipse. It defines structured and content merge viewers. This plug-in makes it possible to use the DSE Merge for resolving conflicts under any kind of version control system.

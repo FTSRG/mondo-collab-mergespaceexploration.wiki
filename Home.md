@@ -21,6 +21,19 @@ In order to define three-way model merge as a DSE problem
 
 The output of the merge process derived by DSE is a set of solutions where each solution consists of (i) the merged model Original' derived by applying a (non-extensible and non-conflicting) subset of (local and remote) changes on the original model; (ii) the set of non-executed changes ∆L',∆R'; and (iii) the collection of the deleted objects stored in Cemetery. Each solution is derived along an exploration trajectory from the initial state to solution state.
 
+## How to use DSE Merge
+
+DSE Merge defines an extension point: org.eclipse.viatra.dse.merge.configuration. Users should connect to the DSE Merge via this point. It requires two property: 
+
+1. URI of the metamodel (EMF) that will be used in the merge process;
+2. An implementation of DSEMergeConfiguration interface. It contains the description of the defined operations and constraints.
+
+After that, DSE Merge can be initiated with the following method calls:
+
+```
+DSEMergeManager manager = DSEMergeManager.create(original, changeOL, changeOR);
+Collection<Solution> solutions = manager.start();
+```
 ## User interface
 
 #### Description
@@ -88,12 +101,7 @@ Last, open the '''plugin.xml''' file inside the '''org.eclipse.viatra.dse.merge.
 
 #### Core plug-in (org.eclipse.viatra.dse.merge)
 
-This package is responsible for the main functionality. It defines an extension point: org.eclipse.viatra.dse.merge.configuration. Users should connect to the DSE Merge via this point. It requires two property: 
-
-1. URI of the metamodel (EMF) that will be used in the merge process;
-2. An implementation of DSEMergeConfiguration interface. It contains the description of the defined operations and constraints.
-
-Note: to eliminate the compile errors, (1) open model/merge.genmodel, (2) than generate the model code from it, (3) open model/scope.genmodel, (4) generate the model code from it
+This package is responsible for the main functionality. Note: to eliminate the compile errors, (1) open model/merge.genmodel, (2) than generate the model code from it, (3) open model/scope.genmodel, (4) generate the model code from it
 
 #### EMF Compare translator (org.eclipse.viatra.dse.merge.emf.compare)
 

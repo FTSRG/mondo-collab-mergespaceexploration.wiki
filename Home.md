@@ -21,6 +21,15 @@ In order to define three-way model merge as a DSE problem
 
 The output of the merge process derived by DSE is a set of solutions where each solution consists of (i) the merged model Original' derived by applying a (non-extensible and non-conflicting) subset of (local and remote) changes on the original model; (ii) the set of non-executed changes ∆L',∆R'; and (iii) the collection of the deleted objects stored in Cemetery. Each solution is derived along an exploration trajectory from the initial state to solution state.
 
+## User interface
+
+The following figures show the basic parts of the user interface defined for DSE Merge.
+
+![User Interface - part 1](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/editor_1.png)
+![User Interface - part 2](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/editor_2.png)
+
+
+
 ## Structure of the repository
 
 #### Core plug-in (org.eclipse.viatra.dse.merge)

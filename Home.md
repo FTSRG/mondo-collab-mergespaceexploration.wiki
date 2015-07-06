@@ -25,10 +25,18 @@ The output of the merge process derived by DSE is a set of solutions where each 
 
 The following figures show the basic parts of the user interface defined for DSE Merge.
 
-![User Interface - part 1](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/editor_1.png)
-![User Interface - part 2](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/editor_2.png)
 
-
+1. Shows the original model
+1. Shows the differences between the original and the local models (∆L)
+1. Shows the differences between the original and the remote models (∆R)
+1. Each difference has check box to mark it as '''must'''
+1. The '''Calculate Solutions''' button is responsible for executing the DSE Merge engine
+  ![User Interface - part 1](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/editor_1.png)
+1. The solution tab shows the calculated solutions. Each solution contains the deleted objects (elements under the '''Cemetery''') and unexecuted operations
+1. Right click on a solution opens the context menu which has a '''Select solution #''' entry. Clicking on this entry will apply the solution onto the model
+1. The '''Revert solution''' button is responsible for undoing the previous application of a solution
+1. After applying a solution, the editor becomes dirty which means, that it can be saved (Ctrl + S by default) 
+   ![User Interface - part 2](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/editor_2.png)
 
 ## Structure of the repository
 

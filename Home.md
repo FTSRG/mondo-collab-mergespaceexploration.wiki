@@ -41,7 +41,7 @@ The following figures show the basic parts of the user interface defined for DSE
 
 #### How to use it with specific extensions
 
-Currently, this is a little bit complicated part of the UI. First, you have to register you meta-model via '''org.eclipse.core.contenttype.contentTypes''' extension point.
+Currently, this is a little bit complicated part of the UI. First, you have to register a content type via '''org.eclipse.core.contenttype.contentTypes''' extension point for your extension.
 
 ```
    <extension
@@ -81,7 +81,7 @@ After that, you have to register two part of DSE Merge UI with your previously c
 Last, open the '''plugin.xml''' file inside the '''org.eclipse.viatra.dse.merge.ui'''. Search for the following line 29. and add your extension to that line:
 
 ```
-   extensions="NODE_TYPE__EMF_EOBJECT,NODE_TYPE__EMF_RESOURCE,NODE_TYPE__EMF_RESOURCESET,NODE_TYPE__EMF_COMPARISON,your extension"
+   extensions="NODE_TYPE__EMF_EOBJECT,NODE_TYPE__EMF_RESOURCE,NODE_TYPE__EMF_RESOURCESET,your extension"
 ```
 
 ## Structure of the repository

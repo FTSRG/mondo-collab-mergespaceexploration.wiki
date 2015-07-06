@@ -97,6 +97,16 @@ Last, open the '''plugin.xml''' file inside the '''org.eclipse.viatra.dse.merge.
    extensions="NODE_TYPE__EMF_EOBJECT,NODE_TYPE__EMF_RESOURCE,NODE_TYPE__EMF_RESOURCESET,your extension"
 ```
 
+# Requirements
+
+* EMF-IncQuery (>= 1.0.0) 
+   - update site: https://hudson.eclipse.org/incquery/job/incquery-master/lastSuccessfulBuild/artifact/update-site/
+* EMFCompare 
+   - download page: https://www.eclipse.org/emf/compare/download.html
+* Viatra-DSE 
+   - git command: ```git clone git://git.eclipse.org/gitroot/viatra/org.eclipse.viatra```
+   - wiki site to install: http://wiki.eclipse.org/VIATRA/DSE/UserGuide/Installation 
+
 ## Structure of the repository
 
 #### Core plug-in (org.eclipse.viatra.dse.merge)

@@ -23,8 +23,9 @@ The output of the merge process derived by DSE is a set of solutions where each 
 
 ## User interface
 
-The following figures show the basic parts of the user interface defined for DSE Merge.
+#### Description
 
+The following figures show the basic parts of the user interface defined for DSE Merge.
 
 1. Shows the original model
 1. Shows the differences between the original and the local models (∆L)
@@ -37,6 +38,51 @@ The following figures show the basic parts of the user interface defined for DSE
 1. The '''Revert solution''' button is responsible for undoing the previous application of a solution
 1. After applying a solution, the editor becomes dirty which means, that it can be saved (Ctrl + S by default) 
    ![User Interface - part 2](https://raw.githubusercontent.com/wiki/FTSRG/mondo-collab-mergespaceexploration/figures/editor_2.png)
+
+#### How to use it with specific extensions
+
+Currently, this is a little bit complicated part of the UI. First, you have to register you meta-model via '''org.eclipse.core.contenttype.contentTypes''' extension point.
+
+```
+   <extension
+         point="org.eclipse.core.contenttype.contentTypes">
+      <content-type
+            base-type="org.eclipse.emf.ecore.xmi"
+            file-extensions="your extension"
+            id="Unique id of your content"
+            name="Name of your content type"
+            priority="high">
+      </content-type>
+   </extension>
+```
+
+After that, you have to register two part of DSE Merge UI with your previously created content type:
+
+```
+   <extension
+         point="org.eclipse.compare.structureMergeViewers">
+      <contentTypeBinding
+            contentTypeId="Unique id of your content"
+            structureMergeViewerId="org.eclipse.viatra.dse.merge.ui.structureMergeViewer">
+      </contentTypeBinding>
+   </extension>
+```
+
+```
+   <extension
+         point="org.eclipse.compare.contentMergeViewers">
+      contentTypeBinding
+            contentMergeViewerId="org.eclipse.viatra.dse.merge.ui.contentMergeViewer"
+            contentTypeId="Unique id of your content">
+      </contentTypeBinding>
+   </extension>
+```
+
+Last, open the '''plugin.xml''' file inside the '''org.eclipse.viatra.dse.merge.ui'''. Search for the following line 29. and add your extension to that line:
+
+```
+   extensions="NODE_TYPE__EMF_EOBJECT,NODE_TYPE__EMF_RESOURCE,NODE_TYPE__EMF_RESOURCESET,NODE_TYPE__EMF_COMPARISON,your extension"
+```
 
 ## Structure of the repository
 
